@@ -1,3 +1,4 @@
+# schemas/pos.py
 from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
 from datetime import datetime
@@ -18,7 +19,9 @@ class TransactionItemCreate(BaseModel):
 
 class CartCheckout(BaseModel):
     items: List[TransactionItemCreate]
-    payment_method: str = Field(default="cash", pattern="^(cash|card|member)$")
+    payment_method: str = Field(default="cash", pattern="^(cash|card|member|crypto)$")
+    crypto_tx_hash: Optional[str] = Field(default=None, description="Brave Wallet / on-chain tx hash for reconciliation")
+    crypto_wallet_address: Optional[str] = Field(default=None, description="Brave Wallet address")
 
 class TransactionItemSchema(BaseModel):
     product_id: int

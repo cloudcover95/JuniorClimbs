@@ -1,0 +1,34 @@
+# pyproject.toml
+[project]
+name = "juniorclimbs"
+version = "0.5.0"
+description = "Edge-native local-first coaching + climbing gym POS platform (JuniorCloud LLC)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "JuniorCloud LLC", email = "dev@juniorcloudllc.com"}]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.6",
+    "sqlalchemy>=2.0.36",
+    "pydantic>=2.9.2",
+    "python-multipart>=0.0.12",
+    "alembic>=1.13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff", "mypy"]
+
+[project.scripts]
+juniorclimbs = "backend.main:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
