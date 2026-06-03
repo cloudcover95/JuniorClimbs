@@ -12,11 +12,10 @@
   "app": {
     "windows": [
       {
-        "title": "JuniorClimbs - Edge POS",
+        "title": "JuniorClimbs",
         "width": 1280,
         "height": 800,
-        "resizable": true,
-        "fullscreen": false
+        "resizable": true
       }
     ],
     "security": {
