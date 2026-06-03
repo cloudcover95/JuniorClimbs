@@ -5,17 +5,18 @@
   "identifier": "com.juniorcloudllc.juniorclimbs",
   "build": {
     "beforeDevCommand": "npm run dev",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "python3 build_backend.py && npm run build",
     "devUrl": "http://localhost:1420",
     "frontendDist": "../dist"
   },
   "app": {
     "windows": [
       {
-        "title": "JuniorClimbs",
+        "title": "JuniorClimbs - Edge POS & Coaching",
         "width": 1280,
         "height": 800,
-        "resizable": true
+        "resizable": true,
+        "fullscreen": false
       }
     ],
     "security": {
@@ -31,6 +32,7 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "externalBin": ["binaries/juniorclimbs-api"]
   }
 }
