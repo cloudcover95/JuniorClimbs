@@ -57,7 +57,7 @@ app = FastAPI(title="JuniorClimbs", version="0.5.0-edge", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://127.0.0.1:8000", "http://localhost:8000", "http://127.0.0.1:1420", "tauri://localhost"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -70,4 +70,4 @@ def root():
     return {"message": "JuniorClimbs edge-native POS + BitNet IoT live", "offline_ledger": True, "bitnet": "active"}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)
