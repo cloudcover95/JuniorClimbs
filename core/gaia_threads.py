@@ -85,7 +85,7 @@ def handshake(
         remote_hs = getattr(remote, "handshake", None)
         if callable(remote_hs):
             env = remote_hs(note, job=job or "dash-viewport")
-            if env.get("schema_ok"):
+            if env.get("schema_ok") and env.get("system") == "JuniorGaia" and isinstance(env.get("note"), dict):
                 return env
     except Exception:
         pass
